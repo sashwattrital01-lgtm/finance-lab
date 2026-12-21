@@ -1,5 +1,7 @@
 # Finance Lab
 
+[![Finance Lab checks](https://github.com/sashwattrital01-lgtm/finance-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sashwattrital01-lgtm/finance-lab/actions/workflows/ci.yml)
+
 Five financial research projects from [Darsh’s reel](https://www.instagram.com/reel/Df7jPVGPf8U/), each with a Python module, command-line entry point and an interactive Streamlit page. The saved examples work offline after installation.
 
 | Project | Try this | Evidence |
@@ -12,7 +14,14 @@ Five financial research projects from [Darsh’s reel](https://www.instagram.com
 
 ## Run locally
 
-Use [uv](https://docs.astral.sh/uv/) with Python 3.11. Run from this directory.
+Use [uv](https://docs.astral.sh/uv/) with Python 3.11. Clone the repository once and enter the project directory.
+
+```sh
+git clone https://github.com/sashwattrital01-lgtm/finance-lab.git
+cd finance-lab
+```
+
+On Windows, run the examples or launch the dashboard in PowerShell.
 
 ```powershell
 .\run.ps1 demo
