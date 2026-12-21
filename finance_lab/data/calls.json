@@ -1,0 +1,478 @@
+[
+  {
+    "item_id": "ECV-0001",
+    "ticker": "BAC",
+    "date": "2019-01-16",
+    "source": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-19-000003/0000070858-19-000003.pdf#page=4",
+    "reference": {
+      "seconds": 14.36,
+      "median_hz": 146.8,
+      "range_st": 4.13,
+      "pause_pct": 28.9
+    },
+    "answer": {
+      "seconds": 12.77,
+      "median_hz": 133.63,
+      "range_st": 3.67,
+      "pause_pct": 17.79
+    },
+    "call_id": "1636151",
+    "score": 28.96,
+    "pitch_st": -1.63,
+    "range_st": -0.46,
+    "pause_pp": -11.11,
+    "finbert": {
+      "positive": 0.11356,
+      "negative": 0.02827,
+      "neutral": 0.85818
+    },
+    "next_session": "2019-01-17",
+    "stock_pct": 1.8981,
+    "spy_pct": 0.7587,
+    "excess_pct": 1.1394
+  },
+  {
+    "item_id": "ECV-0002",
+    "ticker": "CAT",
+    "date": "2019-01-28",
+    "source": "https://investors.caterpillar.com/events-presentations/event-details/2019/Q4-2018-Caterpillar-Inc-Earnings-Conference-Call/default.aspx",
+    "reference": {
+      "seconds": 14.33,
+      "median_hz": 102.35,
+      "range_st": 2.94,
+      "pause_pct": 16.26
+    },
+    "answer": {
+      "seconds": 17.35,
+      "median_hz": 97.24,
+      "range_st": 1.56,
+      "pause_pct": 9.59
+    },
+    "call_id": "1641285",
+    "score": 33.14,
+    "pitch_st": -0.89,
+    "range_st": -1.38,
+    "pause_pp": -6.67,
+    "finbert": {
+      "positive": 0.95923,
+      "negative": 0.01581,
+      "neutral": 0.02496
+    },
+    "next_session": "2019-01-29",
+    "stock_pct": 1.7368,
+    "spy_pct": -0.1327,
+    "excess_pct": 1.8695
+  },
+  {
+    "item_id": "ECV-0003",
+    "ticker": "DOV",
+    "date": "2019-01-29",
+    "source": "https://investors.dovercorporation.com/static-files/e273ac15-534c-44ce-a963-4533bf16c441#page=1",
+    "reference": {
+      "seconds": 13.27,
+      "median_hz": 136.45,
+      "range_st": 2.04,
+      "pause_pct": 6.73
+    },
+    "answer": {
+      "seconds": 14.89,
+      "median_hz": 123.88,
+      "range_st": 3.01,
+      "pause_pct": 6.59
+    },
+    "call_id": "1641855",
+    "score": 46.91,
+    "pitch_st": -1.67,
+    "range_st": 0.97,
+    "pause_pp": -0.14,
+    "finbert": {
+      "positive": 0.72904,
+      "negative": 0.05296,
+      "neutral": 0.218
+    },
+    "next_session": "2019-01-30",
+    "stock_pct": 3.0873,
+    "spy_pct": 1.5831,
+    "excess_pct": 1.5042
+  },
+  {
+    "item_id": "ECV-0004",
+    "ticker": "AMD",
+    "date": "2019-01-29",
+    "source": "https://ir.amd.com/news-events/press-releases/detail/873/amd-to-report-fiscal-fourth-quarter-and-full-year-2018-financial-results",
+    "reference": {
+      "seconds": 10.33,
+      "median_hz": 218.46,
+      "range_st": 5.07,
+      "pause_pct": 10.95
+    },
+    "answer": {
+      "seconds": 25.77,
+      "median_hz": 199.84,
+      "range_st": 2.44,
+      "pause_pct": 7.61
+    },
+    "call_id": "1642318",
+    "score": 28.9,
+    "pitch_st": -1.54,
+    "range_st": -2.63,
+    "pause_pp": -3.34,
+    "finbert": {
+      "positive": 0.89116,
+      "negative": 0.00837,
+      "neutral": 0.10047
+    },
+    "next_session": "2019-01-30",
+    "stock_pct": 19.9481,
+    "spy_pct": 1.5831,
+    "excess_pct": 18.365
+  },
+  {
+    "item_id": "ECV-0005",
+    "ticker": "FICO",
+    "date": "2019-01-30",
+    "source": "https://www.fool.com/earnings/call-transcripts/2019/01/30/fair-isaac-corporation-fico-q1-2019-earnings-confe.aspx",
+    "reference": {
+      "seconds": 11.23,
+      "median_hz": 137.72,
+      "range_st": 2.53,
+      "pause_pct": 11.53
+    },
+    "answer": {
+      "seconds": 18.03,
+      "median_hz": 128.96,
+      "range_st": 2.74,
+      "pause_pct": 13.26
+    },
+    "call_id": "1643306",
+    "score": 48.06,
+    "pitch_st": -1.14,
+    "range_st": 0.21,
+    "pause_pp": 1.73,
+    "finbert": {
+      "positive": 0.10564,
+      "negative": 0.09231,
+      "neutral": 0.80205
+    },
+    "next_session": "2019-01-31",
+    "stock_pct": 3.4309,
+    "spy_pct": 0.8783,
+    "excess_pct": 2.5526
+  },
+  {
+    "item_id": "ECV-0006",
+    "ticker": "IRM",
+    "date": "2019-02-14",
+    "source": "https://investors.ironmountain.com/news/news-details/2019/Iron-Mountain-Schedules-Fourth-Quarter-and-Full-Year-2018-Earnings-Release-and-Conference-Call/default.aspx",
+    "reference": {
+      "seconds": 10.29,
+      "median_hz": 115.75,
+      "range_st": 4.47,
+      "pause_pct": 11.97
+    },
+    "answer": {
+      "seconds": 21.43,
+      "median_hz": 114.61,
+      "range_st": 3.66,
+      "pause_pct": 2.13
+    },
+    "call_id": "1656562",
+    "score": 34.98,
+    "pitch_st": -0.17,
+    "range_st": -0.81,
+    "pause_pp": -9.84,
+    "finbert": {
+      "positive": 0.087,
+      "negative": 0.01344,
+      "neutral": 0.89956
+    },
+    "next_session": "2019-02-15",
+    "stock_pct": -0.4253,
+    "spy_pct": 1.0897,
+    "excess_pct": -1.515
+  },
+  {
+    "item_id": "ECV-0007",
+    "ticker": "REG",
+    "date": "2019-02-14",
+    "source": "https://investors.regencycenters.com/news-releases/news-release-details/regency-centers-reports-fourth-quarter-and-full-year-2018",
+    "reference": {
+      "seconds": 15.0,
+      "median_hz": 116.78,
+      "range_st": 2.16,
+      "pause_pct": 22.16
+    },
+    "answer": {
+      "seconds": 26.62,
+      "median_hz": 124.38,
+      "range_st": 3.14,
+      "pause_pct": 22.94
+    },
+    "call_id": "1656986",
+    "score": 59.5,
+    "pitch_st": 1.09,
+    "range_st": 0.98,
+    "pause_pp": 0.78,
+    "finbert": {
+      "positive": 0.93878,
+      "negative": 0.01229,
+      "neutral": 0.04893
+    },
+    "next_session": "2019-02-15",
+    "stock_pct": 0.8516,
+    "spy_pct": 1.0897,
+    "excess_pct": -0.2381
+  },
+  {
+    "item_id": "ECV-0008",
+    "ticker": "AES",
+    "date": "2019-02-27",
+    "source": "https://s26.q4cdn.com/697131027/files/doc_financials/2018/q4/01-25-19-Q4-FY-2018-Media-Advisory_FINAL.pdf#page=1",
+    "reference": {
+      "seconds": 10.29,
+      "median_hz": 174.12,
+      "range_st": 4.4,
+      "pause_pct": 25.13
+    },
+    "answer": {
+      "seconds": 19.81,
+      "median_hz": 132.21,
+      "range_st": 2.66,
+      "pause_pct": 23.06
+    },
+    "call_id": "1670663",
+    "score": 23.78,
+    "pitch_st": -4.77,
+    "range_st": -1.74,
+    "pause_pp": -2.07,
+    "finbert": {
+      "positive": 0.09631,
+      "negative": 0.02122,
+      "neutral": 0.88247
+    }
+  },
+  {
+    "item_id": "ECV-0011",
+    "ticker": "GD",
+    "date": "2019-04-24",
+    "source": "https://investorrelations.gd.com/events/event-details/2019/Q1-2019-General-Dynamics-Earnings-Conference-Call/default.aspx",
+    "reference": {
+      "seconds": 12.0,
+      "median_hz": 171.86,
+      "range_st": 4.36,
+      "pause_pct": 19.06
+    },
+    "answer": {
+      "seconds": 30.48,
+      "median_hz": 179.3,
+      "range_st": 3.39,
+      "pause_pct": 15.81
+    },
+    "call_id": "1703447",
+    "score": 45.4,
+    "pitch_st": 0.73,
+    "range_st": -0.97,
+    "pause_pp": -3.25,
+    "finbert": {
+      "positive": 0.91541,
+      "negative": 0.01626,
+      "neutral": 0.06833
+    },
+    "next_session": "2019-04-25",
+    "stock_pct": -2.1302,
+    "spy_pct": -0.0616,
+    "excess_pct": -2.0686
+  },
+  {
+    "item_id": "ECV-0012",
+    "ticker": "ITW",
+    "date": "2019-04-25",
+    "source": "https://investor.itw.com/news-and-events/news/news-details/2019/ITW-Schedules-First-Quarter-2019-Earnings-Conference-Call/default.aspx",
+    "reference": {
+      "seconds": 10.29,
+      "median_hz": 121.81,
+      "range_st": 4.38,
+      "pause_pct": 23.39
+    },
+    "answer": {
+      "seconds": 24.85,
+      "median_hz": 105.96,
+      "range_st": 1.91,
+      "pause_pct": 15.85
+    },
+    "call_id": "1705203",
+    "score": 21.27,
+    "pitch_st": -2.41,
+    "range_st": -2.47,
+    "pause_pp": -7.54,
+    "finbert": {
+      "positive": 0.29847,
+      "negative": 0.07491,
+      "neutral": 0.62661
+    },
+    "next_session": "2019-04-26",
+    "stock_pct": 1.574,
+    "spy_pct": 0.4657,
+    "excess_pct": 1.1083
+  },
+  {
+    "item_id": "ECV-0013",
+    "ticker": "IP",
+    "date": "2019-04-25",
+    "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000010/ip-20190331exhibit991.htm",
+    "reference": {
+      "seconds": 12.37,
+      "median_hz": 156.03,
+      "range_st": 2.96,
+      "pause_pct": 8.46
+    },
+    "answer": {
+      "seconds": 9.55,
+      "median_hz": 136.88,
+      "range_st": 1.79,
+      "pause_pct": 5.02
+    },
+    "call_id": "1705222",
+    "score": 31.86,
+    "pitch_st": -2.27,
+    "range_st": -1.17,
+    "pause_pp": -3.44,
+    "finbert": {
+      "positive": 0.42292,
+      "negative": 0.52756,
+      "neutral": 0.04952
+    },
+    "next_session": "2019-04-26",
+    "stock_pct": 1.0103,
+    "spy_pct": 0.4657,
+    "excess_pct": 0.5446
+  },
+  {
+    "item_id": "ECV-0014",
+    "ticker": "EQT",
+    "date": "2019-04-25",
+    "source": "https://www.tipranks.com/stocks/eqt/earnings/q1-2019-report",
+    "reference": {
+      "seconds": 13.35,
+      "median_hz": 146.72,
+      "range_st": 3.68,
+      "pause_pct": 15.34
+    },
+    "answer": {
+      "seconds": 17.89,
+      "median_hz": 131.62,
+      "range_st": 1.66,
+      "pause_pct": 10.23
+    },
+    "call_id": "1705260",
+    "score": 28.07,
+    "pitch_st": -1.88,
+    "range_st": -2.02,
+    "pause_pp": -5.11,
+    "finbert": {
+      "positive": 0.01401,
+      "negative": 0.95147,
+      "neutral": 0.03451
+    },
+    "next_session": "2019-04-26",
+    "stock_pct": 4.1171,
+    "spy_pct": 0.4657,
+    "excess_pct": 3.6514
+  },
+  {
+    "item_id": "ECV-0016",
+    "ticker": "ASH",
+    "date": "2019-05-01",
+    "source": "https://investor.ashland.com/news-releases/news-release-details/ashland-reports-preliminary-financial-results-second-quarter-0",
+    "reference": {
+      "seconds": 14.19,
+      "median_hz": 134.03,
+      "range_st": 4.29,
+      "pause_pct": 20.68
+    },
+    "answer": {
+      "seconds": 20.67,
+      "median_hz": 105.13,
+      "range_st": 3.09,
+      "pause_pct": 8.06
+    },
+    "call_id": "1714901",
+    "score": 14.31,
+    "pitch_st": -4.2,
+    "range_st": -1.2,
+    "pause_pp": -12.62,
+    "finbert": {
+      "positive": 0.3839,
+      "negative": 0.27513,
+      "neutral": 0.34097
+    },
+    "next_session": "2019-05-02",
+    "stock_pct": -0.5686,
+    "spy_pct": -0.2159,
+    "excess_pct": -0.3526
+  },
+  {
+    "item_id": "ECV-0019",
+    "ticker": "SPGI",
+    "date": "2019-05-02",
+    "source": "https://stockanalysis.com/stocks/spgi/transcripts/64146-q1-2019/",
+    "reference": {
+      "seconds": 14.0,
+      "median_hz": 129.2,
+      "range_st": 4.64,
+      "pause_pct": 16.83
+    },
+    "answer": {
+      "seconds": 17.38,
+      "median_hz": 116.25,
+      "range_st": 5.14,
+      "pause_pct": 7.28
+    },
+    "call_id": "1716891",
+    "score": 33.85,
+    "pitch_st": -1.83,
+    "range_st": 0.5,
+    "pause_pp": -9.55,
+    "finbert": {
+      "positive": 0.06541,
+      "negative": 0.12227,
+      "neutral": 0.81232
+    },
+    "next_session": "2019-05-03",
+    "stock_pct": 0.3269,
+    "spy_pct": 0.9788,
+    "excess_pct": -0.6518
+  },
+  {
+    "item_id": "ECV-0020",
+    "ticker": "CBRE",
+    "date": "2019-05-08",
+    "source": "https://ir.cbre.com/press-releases/detail/145/cbre-group-inc-announces-details-of-first-quarter-2019",
+    "reference": {
+      "seconds": 15.37,
+      "median_hz": 138.3,
+      "range_st": 4.23,
+      "pause_pct": 11.25
+    },
+    "answer": {
+      "seconds": 14.57,
+      "median_hz": 113.85,
+      "range_st": 5.4,
+      "pause_pct": 9.65
+    },
+    "call_id": "1724823",
+    "score": 39.06,
+    "pitch_st": -3.37,
+    "range_st": 1.17,
+    "pause_pp": -1.6,
+    "finbert": {
+      "positive": 0.22677,
+      "negative": 0.03945,
+      "neutral": 0.73378
+    },
+    "next_session": "2019-05-09",
+    "stock_pct": -1.7384,
+    "spy_pct": -0.3026,
+    "excess_pct": -1.4358
+  }
+]

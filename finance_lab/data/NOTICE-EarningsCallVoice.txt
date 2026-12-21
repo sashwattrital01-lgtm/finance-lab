@@ -1,0 +1,7 @@
+EarningsCallVoice: Core-100
+
+Derived from FinCall-Surprise by Dong Shu, Yanguang Liu, Huopu Zhang, and Mengnan Du, licensed Apache-2.0.
+https://github.com/Tizzzzy/FinCall-Surprise
+https://aclanthology.org/2026.acl-long.610/
+
+Core-100 adds sentence-level extraction, reference-question-answer organization, human source-quality validation, and release metadata.

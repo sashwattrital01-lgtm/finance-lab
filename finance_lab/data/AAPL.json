@@ -1,0 +1,22 @@
+{
+  "provider": "ollama",
+  "model": "gemma4:12b",
+  "accession": "0000320193-26-000026",
+  "arguments": {
+    "Bull": {
+      "support": "F5",
+      "counterpoint": "F8",
+      "argument": "The massive surge in cash from operations demonstrates a highly efficient ability to convert sales into liquid capital. This outweighs the inventory increase because the company is generating significantly more cash than the value of the additional stock held."
+    },
+    "Bear": {
+      "support": "F8",
+      "counterpoint": "F5",
+      "argument": "The massive surge in inventory suggests a significant risk of unsold products or supply chain inefficiencies. However, the substantial increase in cash from operations indicates the company is still successfully generating liquidity."
+    }
+  },
+  "judge": {
+    "reason": "The significant growth in cash from operations outweighs the inventory increase because the company is generating high liquidity despite holding more stock. Strong revenue and profit growth further support the company's ability to convert sales into cash.",
+    "winner": "Bull",
+    "decisive_fact": "F5"
+  }
+}

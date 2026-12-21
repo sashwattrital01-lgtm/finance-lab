@@ -1,0 +1,22 @@
+{
+  "provider": "ollama",
+  "model": "gemma4:12b",
+  "accession": "0001628280-26-003952",
+  "arguments": {
+    "Bull": {
+      "support": "F5",
+      "counterpoint": "F3",
+      "argument": "Cash from operations remains robust despite a significant drop in operating income. The ability to generate high cash flow outweighs the temporary decline in operating profit."
+    },
+    "Bear": {
+      "support": "F3",
+      "counterpoint": "F7",
+      "argument": "Operating income fell significantly while capital spending decreased. The sharp drop in operating income outweighs the lower capital spending because it indicates a major decline in profitability despite reduced investment."
+    }
+  },
+  "judge": {
+    "reason": "The sharp decline in operating income and net income outweighs the steady cash flow and reduced capital spending. Profitability dropped significantly while research spending increased substantially.",
+    "winner": "Bear",
+    "decisive_fact": "F3"
+  }
+}

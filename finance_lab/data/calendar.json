@@ -1,0 +1,92 @@
+[
+  {
+    "item_id": "ECV-0001",
+    "ticker": "BAC",
+    "date": "2019-01-16",
+    "source": "https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-19-000003/0000070858-19-000003.pdf#page=4"
+  },
+  {
+    "item_id": "ECV-0002",
+    "ticker": "CAT",
+    "date": "2019-01-28",
+    "source": "https://investors.caterpillar.com/events-presentations/event-details/2019/Q4-2018-Caterpillar-Inc-Earnings-Conference-Call/default.aspx"
+  },
+  {
+    "item_id": "ECV-0003",
+    "ticker": "DOV",
+    "date": "2019-01-29",
+    "source": "https://investors.dovercorporation.com/static-files/e273ac15-534c-44ce-a963-4533bf16c441#page=1"
+  },
+  {
+    "item_id": "ECV-0004",
+    "ticker": "AMD",
+    "date": "2019-01-29",
+    "source": "https://ir.amd.com/news-events/press-releases/detail/873/amd-to-report-fiscal-fourth-quarter-and-full-year-2018-financial-results"
+  },
+  {
+    "item_id": "ECV-0005",
+    "ticker": "FICO",
+    "date": "2019-01-30",
+    "source": "https://www.fool.com/earnings/call-transcripts/2019/01/30/fair-isaac-corporation-fico-q1-2019-earnings-confe.aspx"
+  },
+  {
+    "item_id": "ECV-0006",
+    "ticker": "IRM",
+    "date": "2019-02-14",
+    "source": "https://investors.ironmountain.com/news/news-details/2019/Iron-Mountain-Schedules-Fourth-Quarter-and-Full-Year-2018-Earnings-Release-and-Conference-Call/default.aspx"
+  },
+  {
+    "item_id": "ECV-0007",
+    "ticker": "REG",
+    "date": "2019-02-14",
+    "source": "https://investors.regencycenters.com/news-releases/news-release-details/regency-centers-reports-fourth-quarter-and-full-year-2018"
+  },
+  {
+    "item_id": "ECV-0008",
+    "ticker": "AES",
+    "date": "2019-02-27",
+    "source": "https://s26.q4cdn.com/697131027/files/doc_financials/2018/q4/01-25-19-Q4-FY-2018-Media-Advisory_FINAL.pdf#page=1"
+  },
+  {
+    "item_id": "ECV-0011",
+    "ticker": "GD",
+    "date": "2019-04-24",
+    "source": "https://investorrelations.gd.com/events/event-details/2019/Q1-2019-General-Dynamics-Earnings-Conference-Call/default.aspx"
+  },
+  {
+    "item_id": "ECV-0012",
+    "ticker": "ITW",
+    "date": "2019-04-25",
+    "source": "https://investor.itw.com/news-and-events/news/news-details/2019/ITW-Schedules-First-Quarter-2019-Earnings-Conference-Call/default.aspx"
+  },
+  {
+    "item_id": "ECV-0013",
+    "ticker": "IP",
+    "date": "2019-04-25",
+    "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000010/ip-20190331exhibit991.htm"
+  },
+  {
+    "item_id": "ECV-0014",
+    "ticker": "EQT",
+    "date": "2019-04-25",
+    "source": "https://www.tipranks.com/stocks/eqt/earnings/q1-2019-report"
+  },
+  {
+    "item_id": "ECV-0016",
+    "ticker": "ASH",
+    "date": "2019-05-01",
+    "source": "https://investor.ashland.com/news-releases/news-release-details/ashland-reports-preliminary-financial-results-second-quarter-0"
+  },
+  {
+    "item_id": "ECV-0019",
+    "ticker": "SPGI",
+    "date": "2019-05-02",
+    "source": "https://stockanalysis.com/stocks/spgi/transcripts/64146-q1-2019/"
+  },
+  {
+    "item_id": "ECV-0020",
+    "ticker": "CBRE",
+    "date": "2019-05-08",
+    "source": "https://ir.cbre.com/press-releases/detail/145/cbre-group-inc-announces-details-of-first-quarter-2019"
+  }
+]

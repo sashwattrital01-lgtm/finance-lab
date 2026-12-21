@@ -1,0 +1,22 @@
+{
+  "provider": "ollama",
+  "model": "gemma4:12b",
+  "accession": "0001193125-26-323660",
+  "arguments": {
+    "Bull": {
+      "support": "F5",
+      "counterpoint": "F7",
+      "argument": "The massive increase in cash from operations demonstrates a highly efficient ability to convert sales into liquid capital. This outweighs the high capital spending because the company is generating enough internal cash to fund its aggressive expansion."
+    },
+    "Bear": {
+      "support": "F7",
+      "counterpoint": "F10",
+      "argument": "Capital spending increased significantly while long-term debt decreased. The massive surge in capital spending represents a greater operational risk than the debt reduction because it indicates a rapid, high-cost expansion of physical assets."
+    }
+  },
+  "judge": {
+    "reason": "The substantial growth in cash from operations and net income outweighs the high capital spending. The company is generating significant internal liquidity while simultaneously reducing its long-term debt.",
+    "winner": "Bull",
+    "decisive_fact": "F5"
+  }
+}

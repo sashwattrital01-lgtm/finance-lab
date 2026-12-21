@@ -1,0 +1,22 @@
+{
+  "provider": "ollama",
+  "model": "gemma4:12b",
+  "accession": "0001045810-26-000021",
+  "arguments": {
+    "Bull": {
+      "support": "F3",
+      "counterpoint": "F7",
+      "argument": "Operating income shows massive growth and strong profitability. This outweighs the inventory increase because the company is successfully converting its massive production into high-value earnings."
+    },
+    "Bear": {
+      "support": "F7",
+      "counterpoint": "F9",
+      "argument": "Inventory is growing much faster than revenue, suggesting a risk of unsold products. However, the reduction in long-term debt shows a strengthening balance sheet that offsets this risk."
+    }
+  },
+  "judge": {
+    "reason": "The massive growth in operating income and net income outweighs the rapid rise in inventory. The company is successfully converting production into significant profit and cash flow.",
+    "winner": "Bull",
+    "decisive_fact": "F3"
+  }
+}

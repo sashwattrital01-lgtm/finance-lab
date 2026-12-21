@@ -1,0 +1,312 @@
+{
+  "AAPL": {
+    "ticker": "AAPL",
+    "company": "Apple Inc.",
+    "filed": "2026-11-03",
+    "accession": "0000320193-26-000026",
+    "previous": "2025-09-27",
+    "current": "2026-09-26",
+    "facts": {
+      "F1": {
+        "metric": "Revenue",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "before": 416161000000,
+        "after": 478834000000,
+        "pct": 15.06
+      },
+      "F2": {
+        "metric": "Gross profit",
+        "concept": "GrossProfit",
+        "before": 195201000000,
+        "after": 233602000000,
+        "pct": 19.67
+      },
+      "F3": {
+        "metric": "Operating income",
+        "concept": "OperatingIncomeLoss",
+        "before": 133050000000,
+        "after": 158063000000,
+        "pct": 18.8
+      },
+      "F4": {
+        "metric": "Net income",
+        "concept": "NetIncomeLoss",
+        "before": 112010000000,
+        "after": 132175000000,
+        "pct": 18.0
+      },
+      "F5": {
+        "metric": "Cash from operations",
+        "concept": "NetCashProvidedByUsedInOperatingActivities",
+        "before": 111482000000,
+        "after": 145097000000,
+        "pct": 30.15
+      },
+      "F6": {
+        "metric": "Research spending",
+        "concept": "ResearchAndDevelopmentExpense",
+        "before": 34550000000,
+        "after": 45765000000,
+        "pct": 32.46
+      },
+      "F7": {
+        "metric": "Capital spending",
+        "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+        "before": 12715000000,
+        "after": 9041000000,
+        "pct": -28.9
+      },
+      "F8": {
+        "metric": "Inventory",
+        "concept": "InventoryNet",
+        "before": 5718000000,
+        "after": 14541000000,
+        "pct": 154.3
+      },
+      "F9": {
+        "metric": "Receivables",
+        "concept": "AccountsReceivableNetCurrent",
+        "before": 39777000000,
+        "after": 43817000000,
+        "pct": 10.16
+      },
+      "F10": {
+        "metric": "Long-term debt",
+        "concept": "LongTermDebtNoncurrent",
+        "before": 78328000000,
+        "after": 68208000000,
+        "pct": -12.92
+      }
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.html"
+  },
+  "MSFT": {
+    "ticker": "MSFT",
+    "company": "MICROSOFT CORP",
+    "filed": "2026-07-29",
+    "accession": "0001193125-26-323660",
+    "previous": "2025-06-30",
+    "current": "2026-06-30",
+    "facts": {
+      "F1": {
+        "metric": "Revenue",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "before": 281724000000,
+        "after": 331839000000,
+        "pct": 17.79
+      },
+      "F2": {
+        "metric": "Gross profit",
+        "concept": "GrossProfit",
+        "before": 193893000000,
+        "after": 225465000000,
+        "pct": 16.28
+      },
+      "F3": {
+        "metric": "Operating income",
+        "concept": "OperatingIncomeLoss",
+        "before": 128528000000,
+        "after": 155237000000,
+        "pct": 20.78
+      },
+      "F4": {
+        "metric": "Net income",
+        "concept": "NetIncomeLoss",
+        "before": 101832000000,
+        "after": 133749000000,
+        "pct": 31.34
+      },
+      "F5": {
+        "metric": "Cash from operations",
+        "concept": "NetCashProvidedByUsedInOperatingActivities",
+        "before": 136162000000,
+        "after": 182935000000,
+        "pct": 34.35
+      },
+      "F6": {
+        "metric": "Research spending",
+        "concept": "ResearchAndDevelopmentExpense",
+        "before": 32488000000,
+        "after": 35562000000,
+        "pct": 9.46
+      },
+      "F7": {
+        "metric": "Capital spending",
+        "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+        "before": 64551000000,
+        "after": 115948000000,
+        "pct": 79.62
+      },
+      "F8": {
+        "metric": "Inventory",
+        "concept": "InventoryNet",
+        "before": 938000000,
+        "after": 1397000000,
+        "pct": 48.93
+      },
+      "F9": {
+        "metric": "Receivables",
+        "concept": "AccountsReceivableNetCurrent",
+        "before": 69905000000,
+        "after": 80876000000,
+        "pct": 15.69
+      },
+      "F10": {
+        "metric": "Long-term debt",
+        "concept": "LongTermDebtNoncurrent",
+        "before": 40152000000,
+        "after": 31067000000,
+        "pct": -22.63
+      }
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.html"
+  },
+  "NVDA": {
+    "ticker": "NVDA",
+    "company": "NVIDIA CORP",
+    "filed": "2026-02-25",
+    "accession": "0001045810-26-000021",
+    "previous": "2025-01-26",
+    "current": "2026-01-25",
+    "facts": {
+      "F1": {
+        "metric": "Revenue",
+        "concept": "Revenues",
+        "before": 130497000000,
+        "after": 215938000000,
+        "pct": 65.47
+      },
+      "F2": {
+        "metric": "Gross profit",
+        "concept": "GrossProfit",
+        "before": 97858000000,
+        "after": 153463000000,
+        "pct": 56.82
+      },
+      "F3": {
+        "metric": "Operating income",
+        "concept": "OperatingIncomeLoss",
+        "before": 81453000000,
+        "after": 130387000000,
+        "pct": 60.08
+      },
+      "F4": {
+        "metric": "Net income",
+        "concept": "NetIncomeLoss",
+        "before": 72880000000,
+        "after": 120067000000,
+        "pct": 64.75
+      },
+      "F5": {
+        "metric": "Cash from operations",
+        "concept": "NetCashProvidedByUsedInOperatingActivities",
+        "before": 64089000000,
+        "after": 102718000000,
+        "pct": 60.27
+      },
+      "F6": {
+        "metric": "Research spending",
+        "concept": "ResearchAndDevelopmentExpense",
+        "before": 12914000000,
+        "after": 18497000000,
+        "pct": 43.23
+      },
+      "F7": {
+        "metric": "Inventory",
+        "concept": "InventoryNet",
+        "before": 10080000000,
+        "after": 21403000000,
+        "pct": 112.33
+      },
+      "F8": {
+        "metric": "Receivables",
+        "concept": "AccountsReceivableNetCurrent",
+        "before": 23065000000,
+        "after": 38466000000,
+        "pct": 66.77
+      },
+      "F9": {
+        "metric": "Long-term debt",
+        "concept": "LongTermDebtNoncurrent",
+        "before": 8463000000,
+        "after": 7469000000,
+        "pct": -11.75
+      }
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/0001045810-26-000021-index.html"
+  },
+  "TSLA": {
+    "ticker": "TSLA",
+    "company": "Tesla, Inc.",
+    "filed": "2026-01-29",
+    "accession": "0001628280-26-003952",
+    "previous": "2024-12-31",
+    "current": "2025-12-31",
+    "facts": {
+      "F1": {
+        "metric": "Revenue",
+        "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "before": 97690000000,
+        "after": 94827000000,
+        "pct": -2.93
+      },
+      "F2": {
+        "metric": "Gross profit",
+        "concept": "GrossProfit",
+        "before": 17450000000,
+        "after": 17094000000,
+        "pct": -2.04
+      },
+      "F3": {
+        "metric": "Operating income",
+        "concept": "OperatingIncomeLoss",
+        "before": 7076000000,
+        "after": 4355000000,
+        "pct": -38.45
+      },
+      "F4": {
+        "metric": "Net income",
+        "concept": "NetIncomeLoss",
+        "before": 7091000000,
+        "after": 3794000000,
+        "pct": -46.5
+      },
+      "F5": {
+        "metric": "Cash from operations",
+        "concept": "NetCashProvidedByUsedInOperatingActivities",
+        "before": 14923000000,
+        "after": 14747000000,
+        "pct": -1.18
+      },
+      "F6": {
+        "metric": "Research spending",
+        "concept": "ResearchAndDevelopmentExpense",
+        "before": 4540000000,
+        "after": 6411000000,
+        "pct": 41.21
+      },
+      "F7": {
+        "metric": "Capital spending",
+        "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+        "before": 11342000000,
+        "after": 8527000000,
+        "pct": -24.82
+      },
+      "F8": {
+        "metric": "Inventory",
+        "concept": "InventoryNet",
+        "before": 12017000000,
+        "after": 12392000000,
+        "pct": 3.12
+      },
+      "F9": {
+        "metric": "Receivables",
+        "concept": "AccountsReceivableNetCurrent",
+        "before": 4418000000,
+        "after": 4576000000,
+        "pct": 3.58
+      }
+    },
+    "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/0001628280-26-003952-index.html"
+  }
+}
