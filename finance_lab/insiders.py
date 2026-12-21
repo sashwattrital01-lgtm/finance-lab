@@ -9,6 +9,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
+from typing import TypedDict
 from zipfile import ZipFile
 
 import pandas as pd
@@ -233,6 +234,55 @@ def radar(rows, as_of: str, days=14, minimum=3, dollars=0, officers_only=False):
                 )
             )
     return sorted(results, key=lambda r: (r["disclosed"], r["usd"]), reverse=True)
+
+
+def screen(alerts, query="", order="recent"):
+    """Filter frozen alerts, never the trades that qualified the issuer."""
+    keys = {
+        "recent": ("disclosed", "usd"),
+        "value": ("usd", "disclosed"),
+        "buyers": ("buyers", "usd"),
+    }
+    if order not in keys:
+        raise ValueError("Sort by recent, value or buyers.")
+    term = query.strip().casefold()
+    matches = [
+        a
+        for a in alerts
+        if not term
+        or term in a["company"].casefold()
+        or term in a["symbol"].casefold()
+        or (term.isascii() and term.isdecimal() and term.zfill(10) == a["issuer"].zfill(10))
+    ]
+    return sorted(matches, key=lambda a: tuple(a[k] for k in keys[order]), reverse=True)
+
+
+class BuyerTotal(TypedDict):
+    owner: str
+    transactions: int
+    usd: float
+    share: float | None
+    last_filed: str
+
+
+def buyer_totals(alert):
+    """Aggregate each owner's trades within the frozen alert, ordered by disclosed value."""
+    by_owner = defaultdict(list)
+    for trade in alert["trades"]:
+        by_owner[trade["owner"]].append(trade)
+    totals: list[BuyerTotal] = []
+    for owner, trades in by_owner.items():
+        amount = round(sum(t["usd"] for t in trades), 2)
+        totals.append(
+            {
+                "owner": owner,
+                "transactions": len(trades),
+                "usd": amount,
+                "share": amount / alert["usd"] if alert["usd"] else None,
+                "last_filed": max(t["filed"] for t in trades),
+            }
+        )
+    return sorted(totals, key=lambda r: (-r["usd"], r["owner"]))
 
 
 def save_new(alerts, database=".local/alerts.sqlite", dsn=None):

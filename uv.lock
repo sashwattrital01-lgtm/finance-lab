@@ -785,7 +785,7 @@ wheels = [
 
 [[package]]
 name = "imis-finance-lab"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "defusedxml" },
@@ -837,7 +837,7 @@ requires-dist = [
     { name = "psycopg", extras = ["binary"], marker = "extra == 'providers'", specifier = ">=3.2" },
     { name = "requests", specifier = ">=2.32" },
     { name = "soundfile", specifier = ">=0.12" },
-    { name = "streamlit", specifier = ">=1.66,<2" },
+    { name = "streamlit", specifier = ">=1.68,<2" },
     { name = "tesserocr", marker = "extra == 'ocr'", specifier = ">=2.8" },
     { name = "torch", marker = "extra == 'models'", specifier = "==2.10.0" },
     { name = "torch-geometric", marker = "extra == 'models'", specifier = ">=2.6,<2.9" },

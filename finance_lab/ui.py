@@ -2,12 +2,13 @@
 
 import json
 
+import pandas as pd
 import streamlit as st
 
 from . import sample
 
-GREEN = "#087B68"
-ORANGE = "#C75239"
+GREEN = "#087263"
+ORANGE = "#B5482B"
 
 
 @st.cache_data(max_entries=16)
@@ -16,16 +17,68 @@ def fixture(name):
 
 
 def header(kicker, title, intro):
-    st.caption(kicker.upper())
-    st.title(title, anchor=False)
-    st.write(intro)
+    with st.container(gap="xxsmall"):
+        st.caption(kicker)
+        st.title(title, anchor=False)
+        st.write(intro)
 
 
 def metrics(*items):
-    for col, (label, value, context) in zip(st.columns(len(items)), items, strict=True):
-        with col.container(border=True):
-            st.metric(label, value)
-            st.caption(context)
+    with st.grid(len(items), min_column_width=185):
+        for label, value, context in items:
+            with st.container(border=True, height="stretch", gap="xxsmall"):
+                st.metric(label, value)
+                st.caption(context)
+
+
+def reset(*keys):
+    """Forget a page's controls before the widgets are rendered again."""
+    for key in keys:
+        st.session_state.pop(key, None)
+
+
+def change_bars(values, measure, suffix, *, alt, cost=False):
+    """Display signed values around zero, with an explicit unit and readable category labels."""
+    frame = pd.DataFrame(values, columns=["Item", measure])
+    st.echarts_chart(
+        {
+            "dataset": {"source": frame},
+            "grid": {"top": 10, "bottom": 26, "left": 8, "right": 68},
+            "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}},
+            "xAxis": {
+                "type": "value",
+                "splitNumber": 3,
+                "axisLabel": {"formatter": "{value}" + suffix, "hideOverlap": True},
+            },
+            "yAxis": {
+                "type": "category",
+                "inverse": True,
+                "axisLabel": {"width": 105, "overflow": "truncate", "interval": 0},
+                "axisLine": {"onZero": False, "show": False},
+                "axisTick": {"show": False},
+            },
+            "visualMap": {
+                "show": False,
+                "dimension": 1,
+                "type": "piecewise",
+                "pieces": [
+                    {"lt": 0, "color": GREEN if cost else ORANGE},
+                    {"gte": 0, "color": ORANGE if cost else GREEN},
+                ],
+            },
+            "series": [
+                {
+                    "type": "bar",
+                    "barMaxWidth": 23,
+                    "itemStyle": {"borderRadius": 4},
+                    "encode": {"x": 1, "y": 0},
+                    "label": {"show": True, "position": "right", "formatter": "{@[1]}" + suffix},
+                }
+            ],
+        },
+        height=max(160, 44 * len(frame) + 40),
+        alt=alt,
+    )
 
 
 def download(label, filename, payload):
@@ -40,11 +93,13 @@ def download(label, filename, payload):
 
 
 def failure(error):
-    if isinstance(error, ImportError):
+    if isinstance(error, (json.JSONDecodeError, UnicodeDecodeError)):
+        st.error("The response could not be read. Check the data source and try again.")
+    elif isinstance(error, ImportError):
         st.error(
             "This feature needs an optional dependency. See the installation options in the README."
         )
-    elif isinstance(error, ValueError) and not isinstance(error, json.JSONDecodeError):
+    elif isinstance(error, ValueError):
         st.error(str(error)[:220])
     else:
         st.error(

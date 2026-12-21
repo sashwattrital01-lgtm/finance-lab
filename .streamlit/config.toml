@@ -1,27 +1,33 @@
 [theme]
 base = "light"
-primaryColor = "#086457"
+primaryColor = "#086659"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F1F5F7"
-textColor = "#172F40"
-borderColor = "#D7E2E6"
-linkColor = "#006D68"
-greenColor = "#087F69"
-redColor = "#B7432F"
+secondaryBackgroundColor = "#F0F5F7"
+textColor = "#132F42"
+borderColor = "#CFDDE3"
+linkColor = "#04695F"
+greenColor = "#077360"
+redColor = "#AD4229"
 font = "sans-serif"
-baseRadius = "10px"
+headingFont = "serif"
+headingFontSizes = ["2.35rem", "1.7rem", "1.32rem", "1.14rem", "1rem", "0.9rem"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 600
+baseRadius = "12px"
 buttonRadius = "8px"
 showWidgetBorder = true
 showSidebarBorder = false
-chartCategoricalColors = ["#067563", "#C7553D", "#435D94", "#B28233", "#708991"]
+chartCategoricalColors = ["#087263", "#B5482B", "#3659A0", "#926006", "#48677B"]
 
 [theme.sidebar]
-backgroundColor = "#102C3C"
-secondaryBackgroundColor = "#1B4054"
-textColor = "#E8F3F5"
-primaryColor = "#5BDDCA"
-linkColor = "#75E4D1"
-borderColor = "#36586B"
+backgroundColor = "#0C2638"
+secondaryBackgroundColor = "#193D50"
+textColor = "#ECF6F8"
+primaryColor = "#69E0C1"
+linkColor = "#89EFDA"
+borderColor = "#385C70"
+headingFont = "sans-serif"
 
 [browser]
 gatherUsageStats = false

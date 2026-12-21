@@ -27,6 +27,7 @@ def parser():
     m.add_argument("--start", help="Earlier YYYY-MM")
     m.add_argument("--end", help="Later YYYY-MM")
     m.add_argument("--bls", action="store_true")
+    m.add_argument("--adjust-sizes", action="store_true", help="Reprice unambiguous package changes")
     i = commands.add_parser("insiders", help="Replay Form 4 purchases or emit only new alerts")
     source = i.add_mutually_exclusive_group()
     source.add_argument(
@@ -42,6 +43,8 @@ def parser():
     i.add_argument("--buyers", type=int, default=3)
     i.add_argument("--usd", type=float, default=0)
     i.add_argument("--officers", action="store_true")
+    i.add_argument("--search", default="", help="Filter by issuer name, ticker or numeric CIK")
+    i.add_argument("--sort", choices=["recent", "value", "buyers"], default="recent")
     i.add_argument(
         "--new", choices=["sqlite", "postgres"], help="Persist alerts and return first sightings only"
     )
@@ -50,6 +53,7 @@ def parser():
     g.add_argument("--hours", type=float, default=24)
     g.add_argument("--retention", type=float, default=0.85)
     g.add_argument("--max-hops", type=int, default=5)
+    g.add_argument("--account", help="Only show paths containing this account ID")
     g.add_argument("--neo4j-case", help="Explicitly write the case to the configured Neo4j graph")
     c = commands.add_parser("calls", help="Study historical calls or analyze a pair of clips")
     c.add_argument("--prepared", type=Path)
@@ -63,7 +67,7 @@ def parser():
 
 def run(a):
     if a.tool == "debate":
-        from .debate import debate, fetch_filing
+        from .debate import debate, fetch_filing, fundamentals
 
         symbol = a.ticker.upper()
         if a.edgar and a.provider == "saved":
@@ -78,7 +82,7 @@ def run(a):
                 "gemma4:12b" if a.provider == "ollama" else os.environ["ANTHROPIC_MODEL"]
             )
             result = debate(record, a.provider, model)
-        return {"filing": record, "debate": result}
+        return {"filing": record, "fundamentals": fundamentals(record), "debate": result}
     if a.tool == "setup-ocr":
         from .inflation import install_english
 
@@ -99,9 +103,9 @@ def run(a):
                 )
             r.update(start=a.start, end=a.end)
         cpi = fetch_cpi(int(r["start"][:4]), int(r["end"][:4])) if a.bls else sample("cpi.json")
-        return compare(r["before"], r["after"], r["start"], r["end"], cpi)
+        return compare(r["before"], r["after"], r["start"], r["end"], cpi, adjust_sizes=a.adjust_sizes)
     if a.tool == "insiders":
-        from .insiders import download, extract, radar, recent, save_new
+        from .insiders import download, extract, radar, recent, save_new, screen
 
         if a.cik:
             rows = recent(a.cik, a.as_of or date.today().isoformat(), a.days)
@@ -114,15 +118,20 @@ def run(a):
             if rows
             else []
         )
+        results = screen(results, a.search, a.sort)
         if a.new:
             results = save_new(results, dsn=os.environ["DATABASE_URL"] if a.new == "postgres" else None)
         return {"count": len(results), "alerts": results}
     if a.tool == "rings":
-        from .rings import detect, network, rank, read_upload, to_neo4j
+        from .rings import detect, network, rank, read_upload, to_neo4j, trace
 
         graph = read_upload(a.input.read_bytes()) if a.input else network(sample("transfers.json"))
+        paths = detect(graph, a.hours, a.retention, a.max_hops)
+        if a.account:
+            paths = [path for path in paths if a.account in path["accounts"]]
         result = {
-            "loops": detect(graph, a.hours, a.retention, a.max_hops),
+            "loops": paths,
+            "largest_path_trace": trace(graph, paths[0]) if paths else [],
             "synthetic_model_scores": rank(graph),
         }
         if a.neo4j_case:

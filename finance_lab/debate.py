@@ -82,6 +82,37 @@ def filing(data: dict, ticker: str, as_of: str) -> dict:
     }
 
 
+def fundamentals(record):
+    """Derive comparable margins and a cash-flow proxy from one accession only."""
+    facts = {f["metric"]: (key, f) for key, f in record["facts"].items()}
+    result = {}
+    for name, numerator, denominator in [
+        ("Gross margin", "Gross profit", "Revenue"),
+        ("Operating margin", "Operating income", "Revenue"),
+        ("Net margin", "Net income", "Revenue"),
+        ("Free cash flow", "Cash from operations", "Capital spending"),
+    ]:
+        if numerator not in facts or denominator not in facts:
+            continue
+        first_id, first = facts[numerator]
+        second_id, second = facts[denominator]
+        margin = denominator == "Revenue"
+        if margin and min(second["before"], second["after"]) <= 0:
+            continue
+        before, after = (
+            100 * first[period] / second[period] if margin else first[period] - second[period]
+            for period in ("before", "after")
+        )
+        result[name] = {
+            "before": before,
+            "after": after,
+            "change": after - before,
+            "unit": "%" if margin else "USD",
+            "sources": [first_id, second_id],
+        }
+    return result
+
+
 def fetch_filing(ticker: str, as_of: str) -> dict:
     ticker = ticker.upper().strip()
     if not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,9}", ticker):

@@ -42,10 +42,15 @@ def install_english():
 
 def scan(image: bytes) -> str:
     """Process one local receipt image in memory. Do not transmit it or cache it globally."""
-    with Image.open(io.BytesIO(image)) as im:
-        if im.width * im.height > 16_000_000:
-            raise ValueError("Use an image under 16 megapixels.")
-        gray = ImageOps.autocontrast(ImageOps.exif_transpose(im).convert("L"))
+    try:
+        with Image.open(io.BytesIO(image)) as im:
+            if im.width * im.height > 16_000_000:
+                raise ValueError("Use an image under 16 megapixels.")
+            gray = ImageOps.autocontrast(ImageOps.exif_transpose(im).convert("L"))
+    except (OSError, Image.DecompressionBombError) as exc:
+        raise ValueError(
+            "Choose a readable receipt image under 16 megapixels, or enter the items manually."
+        ) from exc
     if gray.width < 900:
         gray = gray.resize((gray.width * 2, gray.height * 2))
     if (TESS_DIR / "eng.traineddata").is_file():
@@ -124,26 +129,72 @@ def fetch_cpi(first: int, last: int):
     return levels(r.json())
 
 
-def compare(base, new, start, end, cpi):
+PACKAGE = re.compile(r"^(.+?)\s+(\d{1,5}(?:\.\d{1,3})?)\s*(KG|G|ML|L|OZ|LB|CT)$")
+# Keep US dry weights separate from metric weights and fluid measurements.
+SCALES = {
+    "KG": ("g", 1000),
+    "G": ("g", 1),
+    "L": ("ml", 1000),
+    "ML": ("ml", 1),
+    "LB": ("oz", 16),
+    "OZ": ("oz", 1),
+    "CT": ("ct", 1),
+}
+
+
+def _packages(items):
+    groups = defaultdict(list)
+    for label in items:
+        match = PACKAGE.fullmatch(label)
+        if match:
+            product, size, unit = match.groups()
+            dimension, scale = SCALES[unit]
+            if Decimal(size) > 0:
+                groups[product, dimension].append((label, Decimal(size) * scale))
+    return groups
+
+
+def _matches(first, second, adjust_sizes):
+    # A second size in either basket makes conversion ambiguous even when one size matches.
+    matches = {k: (k, Decimal(1)) for k in first.keys() & second.keys()}
+    if adjust_sizes:
+        left, right = _packages(first), _packages(second)
+        for group in left.keys() & right.keys():
+            if len(left[group]) == len(right[group]) == 1:
+                old, a = left[group][0]
+                new, b = right[group][0]
+                matches[old] = (new, a / b)
+    return matches
+
+
+def compare(base, new, start, end, cpi, *, adjust_sizes=False):
     if any(not re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])", m) for m in (start, end)):
         raise ValueError("Use YYYY-MM for both months.")
     if start >= end:
         raise ValueError("Use a later month for the second receipt.")
     first, skip1 = parse(base)
     second, skip2 = parse(new)
-    names = sorted(first.keys() & second.keys())
+    matches = _matches(first, second, adjust_sizes)
+    names = sorted(matches)
     if not names:
         raise ValueError("No matching items. Review names, quantities and package sizes.")
     old = sum(first[k][1] for k in names)
+    cost = Decimal(0)
     rows = []
     for name in names:
         amount, spend = first[name]
         p0 = spend / amount
-        p1 = second[name][1] / second[name][0]
+        later, factor = matches[name]
+        shelf_price = second[later][1] / second[later][0]
+        p1 = shelf_price * factor
+        cost += amount * p1
         delta = amount * (p1 - p0)
         rows.append(
             dict(
                 item=name,
+                later_item=later,
+                shelf_price=float(shelf_price),
+                size_factor=float(factor),
                 quantity=float(amount),
                 base_price=float(p0),
                 new_price=float(p1),
@@ -152,7 +203,6 @@ def compare(base, new, start, end, cpi):
                 extra_cost=float(delta),
             )
         )
-    cost = sum(first[k][0] * second[k][1] / second[k][0] for k in names)
     official = 100 * (cpi[end] / cpi[start] - 1) if cpi.get(start) and cpi.get(end) else None
     return dict(
         start=start,
@@ -162,8 +212,9 @@ def compare(base, new, start, end, cpi):
         coverage=float(old / sum(v[1] for v in first.values())),
         cost_before=float(old),
         cost_after=float(cost),
-        missing=sorted(first.keys() - second.keys()),
-        added=sorted(second.keys() - first.keys()),
+        adjust_sizes=adjust_sizes,
+        missing=sorted(first.keys() - matches.keys()),
+        added=sorted(second.keys() - {label for label, _ in matches.values()}),
         skipped=[skip1, skip2],
         items=sorted(rows, key=lambda r: -abs(r["impact_pp"])),
     )

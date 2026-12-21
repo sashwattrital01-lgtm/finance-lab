@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44">
+  <title>Finance Lab</title>
+  <rect width="44" height="44" rx="12" fill="#69E0C1"/>
+  <path d="M10 32V12H31M10 23H20M24 19V32H34" fill="none" stroke="#0C2638" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="33" cy="20" r="3.5" fill="#0C2638"/>
+</svg>

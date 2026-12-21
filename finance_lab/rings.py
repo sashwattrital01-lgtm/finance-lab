@@ -36,11 +36,12 @@ def network(rows):
                 or amount != amount.quantize(Decimal("0.01"))
             ):
                 raise ValueError
-        except (ValueError, KeyError, TypeError, InvalidOperation) as e:
+            when = when.astimezone(UTC)
+        except (ValueError, KeyError, TypeError, InvalidOperation, OverflowError) as e:
             raise ValueError(
                 f"Invalid transfer {i}. Use unique IDs, different accounts, a timezone and positive USD cents."
             ) from e
-        graph.add_edge(src, dst, key=tx, id=tx, when=when.astimezone(UTC), cents=int(amount * 100))
+        graph.add_edge(src, dst, key=tx, id=tx, when=when, cents=int(amount * 100))
         seen.add(tx)
     return graph
 
@@ -89,6 +90,32 @@ def detect(graph, hours=24, retention=0.85, max_hops=5):
     return sorted(found, key=lambda r: (-r["returned"], r["hours"], r["ids"]))
 
 
+def trace(graph, ring):
+    """Resolve the exact edge IDs and reconcile each transfer in integer cents."""
+    rows = []
+    accounts = ring["accounts"]
+    for i, tx in enumerate(ring["ids"]):
+        src, dst = accounts[i], accounts[(i + 1) % len(accounts)]
+        edge = graph[src][dst][tx]
+        if i == 0:
+            origin = previous = edge
+        rows.append(
+            {
+                "step": i + 1,
+                "id": tx,
+                "source": src,
+                "target": dst,
+                "time": edge["when"].isoformat(),
+                "elapsed_minutes": (edge["when"] - origin["when"]).total_seconds() / 60,
+                "usd": edge["cents"] / 100,
+                "difference_usd": (previous["cents"] - edge["cents"]) / 100,
+                "retained": edge["cents"] / origin["cents"],
+            }
+        )
+        previous = edge
+    return rows
+
+
 def graphviz(graph, ring=None):
     """A focused loop view, or a whole graph with a hard rendering bound."""
     focus = set(ring["ids"]) if ring else set()
@@ -98,13 +125,13 @@ def graphviz(graph, ring=None):
         "digraph transfers {",
         'graph [bgcolor="transparent", rankdir=LR, pad=0.3];',
         'node [style=filled, color="#1B4559",fillcolor="#14354C", fontcolor="#F5F9FA",shape=box];',
-        'edge [color="#709BAC", fontcolor="#879FB0"];',
+        'edge [color="#416076", fontcolor="#28475C", fontname="Arial"];',
     ]
     for a, b, d in graph.edges(data=True):
         if focus and d["id"] not in focus:
             continue
         prefix = f"{ring['ids'].index(d['id']) + 1}. " if ring else ""
-        color = "#20B59D" if focus else "#7194AE"
+        color = "#087263" if focus else "#4C708A"
         lines.append(
             f'"{a}" -> "{b}" [label="{prefix}$'
             + format(d["cents"] / 100, ",.2f")
@@ -177,4 +204,10 @@ def to_neo4j(graph, uri, user, password, case):
 def read_upload(payload):
     if len(payload) > 2_000_000:
         raise ValueError("Keep the transfer file under 2 MB.")
-    return network(json.loads(payload))
+    try:
+        rows = json.loads(payload)
+    except (json.JSONDecodeError, UnicodeDecodeError, RecursionError) as exc:
+        raise ValueError(
+            "Choose a JSON file with a list of transfers. Check the example ledger for the format."
+        ) from exc
+    return network(rows)

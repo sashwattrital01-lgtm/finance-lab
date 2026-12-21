@@ -4,6 +4,7 @@ import io
 import math
 from datetime import date, timedelta
 from functools import lru_cache
+from typing import TypedDict
 
 import numpy as np
 import soundfile as sf
@@ -13,9 +14,11 @@ from .sources import market_prices
 
 def acoustic(wav: bytes) -> dict:
     """Summarize a short, single-speaker recording without identifying the speaker."""
-    import librosa
-
-    with sf.SoundFile(io.BytesIO(wav)) as audio:
+    try:
+        recording = sf.SoundFile(io.BytesIO(wav))
+    except sf.LibsndfileError as exc:
+        raise ValueError("The recording could not be read. Choose a valid WAV or FLAC clip.") from exc
+    with recording as audio:
         seconds = audio.frames / audio.samplerate
         if (
             audio.format not in {"WAV", "WAVEX", "FLAC"}
@@ -28,6 +31,8 @@ def acoustic(wav: bytes) -> dict:
         rate = audio.samplerate
     if not np.all(np.isfinite(y)) or np.max(np.abs(y)) < 1e-5:
         raise ValueError("No usable audio. Select a clip with clear speech.")
+    import librosa
+
     y = librosa.resample(y, orig_sr=rate, target_sr=16000)
     y -= np.mean(y)
     energy = librosa.feature.rms(y=y, frame_length=512, hop_length=160)[0]
@@ -101,27 +106,61 @@ def event_prices(ticker, call_day):
     )
 
 
+def outcome(row, threshold):
+    """Apply a strict cutoff. A tie is a miss for either directional prediction."""
+    value = row.get("excess_pct")
+    flagged = row["score"] > threshold
+    predicted = "Underperform" if flagged else "Outperform"
+    if value is None:
+        return {"prediction": predicted, "observed": "No price pair", "match": None}
+    if not math.isfinite(value):
+        raise ValueError("Returns must be finite or missing.")
+    actual = "Underperform" if value < 0 else "Outperform" if value > 0 else "Tie"
+    return {"prediction": predicted, "observed": actual, "match": actual == predicted}
+
+
+class DirectionGroup(TypedDict):
+    n: int
+    under: int
+    over: int
+    ties: int
+    mean_excess: float | None
+
+
 def study(records, threshold=50):
     """Fixed directional hypothesis. Count ties as misses. Never fill in a missing outcome."""
+    if not 0 <= threshold <= 100 or any(not 0 <= r["score"] <= 100 for r in records):
+        raise ValueError("Scores and the threshold must be between 0 and 100.")
     rows = [r for r in records if r.get("excess_pct") is not None]
     if not rows:
         raise ValueError("No observations with matched price data.")
-    alerts = [r for r in rows if r["score"] > threshold]
-    under = sum(r["excess_pct"] < 0 for r in rows)
-    correct = sum(
-        (r["score"] > threshold and r["excess_pct"] < 0)
-        or (r["score"] <= threshold and r["excess_pct"] > 0)
-        for r in rows
-    )
+    groups: dict[str, DirectionGroup] = {}
+    for direction in ("Underperform", "Outperform"):
+        group = [r for r in rows if (r["score"] > threshold) == (direction == "Underperform")]
+        observed = [outcome(r, threshold)["observed"] for r in group]
+        groups[direction] = {
+            "n": len(group),
+            "under": observed.count("Underperform"),
+            "over": observed.count("Outperform"),
+            "ties": observed.count("Tie"),
+            "mean_excess": float(np.mean([r["excess_pct"] for r in group])) if group else None,
+        }
+    under = sum(g["under"] for g in groups.values())
+    over = sum(g["over"] for g in groups.values())
+    correct = groups["Underperform"]["under"] + groups["Outperform"]["over"]
     return dict(
+        threshold=threshold,
         n=len(rows),
         missing=len(records) - len(rows),
-        flagged=len(alerts),
+        flagged=groups["Underperform"]["n"],
         correct=correct,
         accuracy=correct / len(rows),
         always_under=under / len(rows),
-        always_over=sum(r["excess_pct"] > 0 for r in rows) / len(rows),
-        mean_flagged=float(np.mean([r["excess_pct"] for r in alerts])) if alerts else None,
+        always_over=over / len(rows),
+        mean_flagged=groups["Underperform"]["mean_excess"],
+        groups=groups,
+        best_constant=max(under, over),
+        extra_matches=correct - max(under, over),
     )
 
 
