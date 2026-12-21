@@ -2,7 +2,7 @@
 
 [![Finance Lab checks](https://github.com/sashwattrital01-lgtm/finance-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sashwattrital01-lgtm/finance-lab/actions/workflows/ci.yml)
 
-Five financial research projects from [Darsh’s reel](https://www.instagram.com/reel/Df7jPVGPf8U/), each with a Python module, command-line entry point and an interactive Streamlit page. The saved examples work offline after installation.
+Finance Lab is my portfolio of five financial research projects. I built each one as a Python tool you can run from the command line or explore in a shared Streamlit dashboard. The included examples work offline after installation.
 
 | Project | Try this | Evidence |
 |---|---|---|
